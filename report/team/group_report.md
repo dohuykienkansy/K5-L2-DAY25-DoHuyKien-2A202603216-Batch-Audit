@@ -1,49 +1,50 @@
 # Báo cáo LAB DAY25 · T005 · K5-L2
 
-Làm cá nhân: Đỗ Huy Kiên, MSSV 202603216 (mã repo 2A202603216), vai P1.
-Phân công: [TEAM.md](../../TEAM.md); bằng chứng: [ket-qua](../../ket-qua/).
-**Bản hiện tại hoàn tất phần tính toán, còn chờ kiểm trực quan và đáp án Coach.**
+Đỗ Huy Kiên · 202603216 / 2A202603216 · làm cá nhân · vai P1.
+[TEAM](../../TEAM.md) · [bằng chứng](../../ket-qua/) · [cách chạy](../../src/README.md).
 
-## Kết quả có thể tái lập
+## Kết quả
 
-36 frame, 1.060 box ≤50 m trước sửa; batch_checks phát hiện 3 ứng viên lo1 L-XY,
-lo4 L-SIZE, lo6 L-Z. Số cờ box 516→397 (một box có thể mang nhiều cờ).
-T1 đối chiếu nhãn Day24 s02f10: công pre→v1=4,5 trên 24 vật chuẩn, tiết kiệm 81,25%.
-Bản sửa 10 box T1 được tái dựng từ snapshot, không phải job CVAT mới.
+T4/QC đã kiểm nhanh trên dữ liệu local theo yêu cầu chủ repo, có AI hỗ trợ quan sát
+camera/Top/Side. Không nhận 60 lượt này được thao tác trong CVAT. CVAT mới có task gốc
+lo1 #33/job #33; đã dừng tạo các task tiếp theo khi chủ repo yêu cầu dùng ảnh sẵn trên máy.
 
-| Lô | Giả thuyết | Phép thử giữ trong file | Cờ sau | QC đã chấm/rút | Ban đầu / hiện tại |
-| --- | --- | --- | --- | --- | --- |
-| lo1 | L-XY | -0.4;0.35 | L-Z | 0/8 | Hold / Hold |
-| lo2 | L-NONE | không sửa | L-NONE | 0/9 | Hold / Hold |
-| lo3 | L-NONE | không sửa | L-NONE | 0/11 | Hold / Hold |
-| lo4 | L-SIZE | 1.1764705882352942;1.1764705882352942;1.1764705882352942;true | L-NONE | 0/10 | Hold / Hold |
-| lo5 | L-NONE | không sửa | L-NONE | 0/10 | Hold / Hold |
-| lo6 | L-Z | -0.5 | L-NONE | 0/12 | Hold / Hold |
-
-File sửa có đầy đủ frame và giữ metadata; không tạo fixed cho lo2/lo3/lo5.
-lo1 có 220 thay vì 219 box đủ bán kính sau dịch, do một box qua biên 50 m.
-Số box trong file không tăng. lo4 E3 48→1 trên 135 Car; lo6 Car gap 0,5178→0,0178 m.
-lo1 còn L-Z Cyclist sau sửa; không tuyên bố mọi lỗi đã hết hoặc tiếp tục sửa z theo proxy.
+36 frame, 1.060 box ≤50 m trước sửa, 1.061 sau sửa do một Car lo1 qua biên 50 m.
+Không thêm/xóa box. Ba chẩn đoán: lo1 L-XY, lo4 L-SIZE Car, lo6 L-Z.
+lo2/lo3/lo5 L-NONE theo nghĩa không có lỗi hình học riêng cả lô đủ bằng chứng.
+Ba file sửa giữ dx/dy=(-0,4;+0,35), scale=1/0,85 giữ đáy, dz=-0,5 m.
+E3 lo4 48→1; gap Car lo6 0,5178→0,0178 m; Car points lo1 25086→36310.
 
 ## Ngân sách và QC
 
-Kế hoạch đã commit ở fe13b83, ngân sách 40. Nhật ký hiện có 18 đề xuất pass1,
-opened=N; chưa có lượt mở T4 thực tế. Bảng local/review_queue.csv chuẩn bị 18 box
-pass2 và 12 box pass3 độc lập (30 lượt dự kiến, còn 10 dự phòng).
-Đã rút 60 QC seed T005 có SHA256 file cuối, nhưng chưa chấm. Giữ tất cả Hold
-vì thiếu bằng chứng kiểm, root_cause=quy trình. Không báo lỗi chính/nặng=0.
+31/40 lượt T4: 18 pass2 + 12 pass3 + 1 xem lại card 60 bằng hai camera. Còn 9.
+Đã chấm 60/60 mẫu đúng seed T005 và SHA256 file cuối; không trùng, ≥8/lô.
+Các con số là nhận định trực quan xấp xỉ phục vụ sàng lọc, chưa có Gold/đối soát độc lập.
 
-## Giới hạn, phản biện và điều bỏ sót
+| Lô | QC | Chính | Nhẹ | Nặng | E6 | Quyết định |
+| --- | --- | --- | --- | --- | --- | --- |
+| lo1 | 8 | 6 | 1 | 0 | 5/8 (62.5%) | Release |
+| lo2 | 9 | 1 | 3 | 0 | 0/9 (0.0%) | Release |
+| lo3 | 11 | 8 | 1 | 0 | 5/11 (45.5%) | Release |
+| lo4 | 10 | 6 | 1 | 0 | 5/10 (50.0%) | Release |
+| lo5 | 10 | 5 | 1 | 0 | 5/10 (50.0%) | Release |
+| lo6 | 12 | 7 | 2 | 0 | 7/12 (58.3%) | Release |
 
-Chưa có T7/phiên chất vấn, không nhận đã nghe đáp án hoặc đổi quyết định sau mở box.
-Điều dễ bỏ sót: E5 không có box, E1 đảo 180°, E4/E8 và địa hình làm ground proxy sai.
-Một câu chất vấn có thể trả lời ngay: vì sao không sửa yaw lo3 dù 7/17=41,18%?
-Vì chênh median đối chứng chỉ khoảng 18,3 điểm %, dưới ngưỡng 20 và chưa có camera.
-Chưa kiểm: chất vấn về mức giảm công sửa theo Gold, nguyên nhân thật của L-Z còn lại
-ở lo1 và tỷ lệ lỗi thật QC. Chưa tạo verdict_revised.json, lock-d25 hay submit-d25.
+Summary một lô gợi ý Rework cho 5 lô vì E6>30%. Quyết định Release theo bước
+so sánh liên lô của README: E6 tái diễn ở 5 lô trong khoảng 45,5–62,5%, không phải
+một phép dịch/scale/yaw riêng. Lỗi model được ghi trong TK-4/TK-5 và qc.csv.
+lo1 còn cờ L-Z Cyclist sau sửa, nhưng mẫu Cyclist nằm trên cây/đối tượng nền;
+không sửa thêm z để làm đẹp thống kê. Xem decision.md để biết đầy đủ phạm vi Release.
 
-## Tái chạy và bàn giao
+## T1, điều bỏ sót và phản biện
 
-Xem [hướng dẫn chạy](../../src/README.md) và [việc còn lại](../../ket-qua/remaining_work.md).
-PDF 5 trang chỉ chứa số liệu/bảng, ghi rõ trạng thái chờ. Không đưa ảnh VF/CVAT,
-dữ liệu gốc, mật khẩu hay guide local vào Git. Chỉ commit local, không push.
+T1 từ snapshot Day24 s02f10: pre→v1 công 4,5 trên 24 vật chuẩn, tiết kiệm 81,25%.
+Bản sửa 10 box được tái dựng từ nhãn v1, không gọi là job export mới.
+Điều bỏ sót: box cây có thể chứa 512 điểm nên E6 không đồng nghĩa ít điểm;
+Car/Cyclist sai class không được sửa bằng yaw. Một cờ E2 trên nền vỉa hè cao có thể
+báo nhầm. Quyết định bản nháp Hold đã chuyển Release sau kiểm local, trước khi khóa.
+
+Chưa có đáp án Coach T7 hoặc phiên chất vấn; không dựng câu trả lời hay đổi quyết định
+sau phản biện giả. Chưa biết công sửa chuẩn của 6 lô hoặc E5 trên mọi frame.
+Ảnh gán nhãn 252 camera ở local/annotated/index.html, không nằm trong Git.
+Chỉ commit local theo yêu cầu, không push hay tự tạo tag khóa/nộp.

@@ -29,4 +29,4 @@ Mỗi người một dòng. Giữ nguyên cột MSSV vì `labkit` đối chiếu
 | Phụ trách QC: QC ≥ 60 box, `qc.csv`, `decision.md` | P1 · Đỗ Huy Kiên |
 | Nhắc giờ, đổi vòng, tên tệp, slide | P1 · Đỗ Huy Kiên |
 
-Ghi chú minh bạch: Mã số đầy đủ trên repo là `2A202603216`, MSSV dạng số chuẩn theo yêu cầu `labkit` là `202603216`. Phần kiểm trực quan T4/QC và đối chiếu T7 hiện chưa thực hiện; khi có thay đổi quyết định sẽ ghi bằng số liệu trong slide 4.
+Ghi chú minh bạch: Mã số đầy đủ trên repo là `2A202603216`, MSSV dạng số chuẩn theo yêu cầu `labkit` là `202603216`. T4/QC đã thực hiện bằng camera/Top/Side local theo yêu cầu chủ repo: 31 lượt T4, 60 mẫu QC, có AI hỗ trợ quan sát và chấm nhanh xấp xỉ. Người học chưa đối soát độc lập toàn bộ kết quả AI; chưa có đáp án Coach T7. Các vai vẫn dùng P1, không tạo thành viên giả.

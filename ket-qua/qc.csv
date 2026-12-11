@@ -1,61 +1,61 @@
 lot,frame,box_id,class,lot_sha256,reviewer,code,level,note
-lo1,s01f29,p16,Cyclist,071ef9da5f90c117cc05e6ddf15e5e4d6b6621df9c24794c20e8e6989ddae797,,,,
-lo1,s01f59,p34,Car,071ef9da5f90c117cc05e6ddf15e5e4d6b6621df9c24794c20e8e6989ddae797,,,,
-lo1,s03f49,p11,Cyclist,071ef9da5f90c117cc05e6ddf15e5e4d6b6621df9c24794c20e8e6989ddae797,,,,
-lo1,s03f49,p17,Car,071ef9da5f90c117cc05e6ddf15e5e4d6b6621df9c24794c20e8e6989ddae797,,,,
-lo1,s04f15,p5,Car,071ef9da5f90c117cc05e6ddf15e5e4d6b6621df9c24794c20e8e6989ddae797,,,,
-lo1,s04f15,p13,Car,071ef9da5f90c117cc05e6ddf15e5e4d6b6621df9c24794c20e8e6989ddae797,,,,
-lo1,s05f39,p13,Cyclist,071ef9da5f90c117cc05e6ddf15e5e4d6b6621df9c24794c20e8e6989ddae797,,,,
-lo1,s05f39,p30,Cyclist,071ef9da5f90c117cc05e6ddf15e5e4d6b6621df9c24794c20e8e6989ddae797,,,,
-lo2,s01f05,p5,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s01f05,p9,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s01f05,p21,Pedestrian,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s01f44,p7,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s01f44,p32,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s02f22,p8,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s02f22,p11,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s04f12,p4,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s04f12,p22,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo3,s01f33,p8,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
-lo3,s01f33,p17,Cyclist,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
-lo3,s01f33,p19,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
-lo3,s01f33,p23,Cyclist,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
-lo3,s01f33,p29,Cyclist,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
-lo3,s03f45,p6,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
-lo3,s03f45,p14,Pedestrian,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
-lo3,s04f59,p9,Cyclist,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
-lo3,s05f12,p29,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
-lo3,s05f24,p6,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
-lo3,s05f24,p8,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
-lo4,s02f27,p24,Car,b2a5320f8d3c6a4e9c4dea6021969482e29804e098f3464741aef5d53e626435,,,,
-lo4,s03f52,p8,Cyclist,b2a5320f8d3c6a4e9c4dea6021969482e29804e098f3464741aef5d53e626435,,,,
-lo4,s03f52,p12,Car,b2a5320f8d3c6a4e9c4dea6021969482e29804e098f3464741aef5d53e626435,,,,
-lo4,s03f52,p20,Car,b2a5320f8d3c6a4e9c4dea6021969482e29804e098f3464741aef5d53e626435,,,,
-lo4,s03f52,p40,Car,b2a5320f8d3c6a4e9c4dea6021969482e29804e098f3464741aef5d53e626435,,,,
-lo4,s04f07,p2,Car,b2a5320f8d3c6a4e9c4dea6021969482e29804e098f3464741aef5d53e626435,,,,
-lo4,s04f07,p3,Car,b2a5320f8d3c6a4e9c4dea6021969482e29804e098f3464741aef5d53e626435,,,,
-lo4,s04f07,p7,Car,b2a5320f8d3c6a4e9c4dea6021969482e29804e098f3464741aef5d53e626435,,,,
-lo4,s04f27,p5,Car,b2a5320f8d3c6a4e9c4dea6021969482e29804e098f3464741aef5d53e626435,,,,
-lo4,s05f09,p4,Car,b2a5320f8d3c6a4e9c4dea6021969482e29804e098f3464741aef5d53e626435,,,,
-lo5,s01f18,p19,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,,,,
-lo5,s01f40,p4,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,,,,
-lo5,s01f40,p19,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,,,,
-lo5,s02f33,p21,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,,,,
-lo5,s04f58,p10,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,,,,
-lo5,s05f19,p1,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,,,,
-lo5,s05f19,p3,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,,,,
-lo5,s05f19,p12,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,,,,
-lo5,s05f19,p17,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,,,,
-lo5,s05f19,p27,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,,,,
-lo6,s01f56,p18,Cyclist,9bb17b1665884c76a43f3118c79b823d626d9cb779165f847f98052a5db36775,,,,
-lo6,s02f34,p1,Car,9bb17b1665884c76a43f3118c79b823d626d9cb779165f847f98052a5db36775,,,,
-lo6,s02f34,p5,Pedestrian,9bb17b1665884c76a43f3118c79b823d626d9cb779165f847f98052a5db36775,,,,
-lo6,s02f34,p10,Cyclist,9bb17b1665884c76a43f3118c79b823d626d9cb779165f847f98052a5db36775,,,,
-lo6,s02f34,p20,Car,9bb17b1665884c76a43f3118c79b823d626d9cb779165f847f98052a5db36775,,,,
-lo6,s03f57,p14,Car,9bb17b1665884c76a43f3118c79b823d626d9cb779165f847f98052a5db36775,,,,
-lo6,s03f57,p20,Car,9bb17b1665884c76a43f3118c79b823d626d9cb779165f847f98052a5db36775,,,,
-lo6,s03f57,p28,Car,9bb17b1665884c76a43f3118c79b823d626d9cb779165f847f98052a5db36775,,,,
-lo6,s03f57,p38,Car,9bb17b1665884c76a43f3118c79b823d626d9cb779165f847f98052a5db36775,,,,
-lo6,s04f47,p1,Car,9bb17b1665884c76a43f3118c79b823d626d9cb779165f847f98052a5db36775,,,,
-lo6,s04f47,p9,Car,9bb17b1665884c76a43f3118c79b823d626d9cb779165f847f98052a5db36775,,,,
-lo6,s05f41,p18,Car,9bb17b1665884c76a43f3118c79b823d626d9cb779165f847f98052a5db36775,,,,
+lo1,s01f29,p16,Cyclist,071ef9da5f90c117cc05e6ddf15e5e4d6b6621df9c24794c20e8e6989ddae797,P1,E6,chinh,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 06: Cam06: hộp Cyclist chiếu vào hàng cây, không thấy người/xe đạp; LiDAR là cụm cây rải đều."
+lo1,s01f59,p34,Car,071ef9da5f90c117cc05e6ddf15e5e4d6b6621df9c24794c20e8e6989ddae797,P1,E2,chinh,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 07: Car có thật nhưng bị xe gần che; đáy hộp còn cao so với mặt đất cục bộ khoảng 0.36 m, Side thưa điểm do che khuất."
+lo1,s03f49,p11,Cyclist,071ef9da5f90c117cc05e6ddf15e5e4d6b6621df9c24794c20e8e6989ddae797,P1,E6,chinh,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 08: Cam08: vùng hộp nằm trên cây/cột phía sau hàng rào; không thấy Cyclist, cụm điểm không thành người và xe."
+lo1,s03f49,p17,Car,071ef9da5f90c117cc05e6ddf15e5e4d6b6621df9c24794c20e8e6989ddae797,P1,E6,chinh,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 09: Car xa 45 m: hộp chiếu vào dải cây trước nhà, chỉ 13 điểm rời rạc, không thấy thân xe. Độ chắc thấp hơn ca gần."
+lo1,s04f15,p5,Car,071ef9da5f90c117cc05e6ddf15e5e4d6b6621df9c24794c20e8e6989ddae797,P1,OK,,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 10: Xe van trắng nhìn thấy trên cam09, dù ở 46.9 m; Top/Side có hỗ trợ điểm dọc thân, không thấy lỗi hệ thống."
+lo1,s04f15,p13,Car,071ef9da5f90c117cc05e6ddf15e5e4d6b6621df9c24794c20e8e6989ddae797,P1,E8,nhe,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 11: Car xa bị van/xe trước che nhiều trong cam03; hình học không có lệch lớn rõ nhưng cần đặt occluded=1."
+lo1,s05f39,p13,Cyclist,071ef9da5f90c117cc05e6ddf15e5e4d6b6621df9c24794c20e8e6989ddae797,P1,E6,chinh,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 12: Cyclist cam09 chiếu vào cây và nền vỉa hè, không thấy người/xe đạp; cụm điểm phân tán của cây."
+lo1,s05f39,p30,Cyclist,071ef9da5f90c117cc05e6ddf15e5e4d6b6621df9c24794c20e8e6989ddae797,P1,E6,chinh,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 13: Cyclist cam06 nằm trong hàng cây, không có vật thể đúng class ở vùng hộp; điểm là tán cây."
+lo2,s01f05,p5,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,E2,chinh,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 19: Có đối tượng phía vỉa hè trên cam03, nhưng hộp Cyclist thấp và treo cao; đáy lệch nền khoảng 1.14 m, Side chỉ cắt phần trên cụm điểm."
+lo2,s01f05,p9,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,OK,,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 20: Xe van/Car thật nhìn rõ cam09, hộp bao thân, điểm tập trung ở mặt xe nhìn thấy; không lệch lớn rõ."
+lo2,s01f05,p21,Pedestrian,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,OK,,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 21: Pedestrian xa nhỏ trên vùng qua đường cam09; cụm điểm thẳng đứng, kích thước 0.75/0.70/1.63 và gap 0.17 m phù hợp kiểm nhanh."
+lo2,s01f44,p7,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,E8,nhe,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 22: Car có thật trong dòng xe, bị xe gần che một phần lớn trên cam03; nên bật occluded."
+lo2,s01f44,p32,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,E8,nhe,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 23: Car xa trong dòng xe bị xe trước che, chỉ thấy một phần thân/đuôi; hình học còn hợp lý nhưng occluded đang thiếu."
+lo2,s02f22,p8,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,OK,,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 24: Car trắng trên cam09 khớp rõ với hộp, Top/Side có dải phản xạ thân xe; đáy và kích thước chấp nhận."
+lo2,s02f22,p11,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,E8,nhe,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 25: Xe xa bị SUV phía trước che nhiều, chỉ 10 điểm; không coi ít điểm là box ma vì camera vẫn có xe trong vùng."
+lo2,s04f12,p4,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,OK,,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 26: Car sedan đen có thật trên cam09; 866 điểm tạo hình thân, đáy gap 0.12 m, không có lỗi đáng kể."
+lo2,s04f12,p22,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,OK,,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 27: Car xanh trên cam09 rõ, Top/Side khớp cụm thân; width 2.12 m chỉ sát biên bảng, chưa đủ gọi lỗi chính khi kiểm nhanh."
+lo3,s01f33,p8,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P1,E6,chinh,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 33: Car ở bán kính 1.2 m bao vùng xe ego/sensor; không có camera ngoài phù hợp, LiDAR chỉ có mảng gần nóc xe thu dữ liệu. Box ego không phải xe mục tiêu."
+lo3,s01f33,p17,Cyclist,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P1,E2,chinh,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 34: Cyclist xa bị xe trước che; đáy hộp chìm khoảng 0.78 m so nền và Side đặt thấp hơn thân cụm điểm."
+lo3,s01f33,p19,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P1,E6,chinh,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 35: Car ở 44 m chiếu vào hàng cây, 23 điểm rời rạc không thành thân xe; kiểm nhanh coi ứng viên box ma, độ chắc vừa."
+lo3,s01f33,p23,Cyclist,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P1,OK,,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 36: Có người/xe đạp tại cụm xe đỗ trên cam07, Top/Side có hỗ trợ thân; base gap khoảng 0.11 m, không có lệch rõ."
+lo3,s01f33,p29,Cyclist,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P1,E6,chinh,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 37: Cyclist chiếu vào cây phía sau dải hoa, không thấy người/xe đạp; điểm tạo tán cây chứ không thành đối tượng đúng class."
+lo3,s03f45,p6,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P1,E6,chinh,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 38: Car trên vùng cây xanh, chỉ 2 điểm trong hộp và không có xe thấy được trong ảnh; box ma rõ."
+lo3,s03f45,p14,Pedestrian,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P1,E6,chinh,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 39: Pedestrian nằm trong hàng cây/hoa, không thấy người; cụm điểm thưa của thực vật, không sửa z để giữ box này."
+lo3,s04f59,p9,Cyclist,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P1,OK,,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 40: Cyclist có người và xe đạp trên cam05, kích thước và đáy phù hợp; hướng đứng/đỗ nên không suy đảo yaw 180 độ từ xe cạnh."
+lo3,s05f12,p29,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P1,E4,chinh,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 41: Hộp Car trên cam08 ôm vùng người/xe máy, không phải thân ô tô; kích thước dài kiểu Car không phù hợp đối tượng ảnh."
+lo3,s05f24,p6,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P1,E4,chinh,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 42: Cam08 cho thấy người/xe máy cạnh dãy xe đạp đỗ trong vùng nhãn Car; sai class, không phải chỉ lệch z."
+lo3,s05f24,p8,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P1,E8,nhe,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 43: Car xa bị xe gần cùng trục che nhiều; chỉ 17 điểm. Camera có xe, cần occluded thay vì tự coi box ma."
+lo4,s02f27,p24,Car,b2a5320f8d3c6a4e9c4dea6021969482e29804e098f3464741aef5d53e626435,P1,OK,,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 49: Car trắng có thật ở 45.8 m, sau scale hộp đủ bao thân trên cam03 và có hỗ trợ điểm theo mặt xe."
+lo4,s03f52,p8,Cyclist,b2a5320f8d3c6a4e9c4dea6021969482e29804e098f3464741aef5d53e626435,P1,E6,chinh,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 50: Cyclist trên cam08 chiếu vào hàng cây/cột phía sau rào; không thấy người hay xe đạp, lỗi lẻ không thuộc phép scale Car."
+lo4,s03f52,p12,Car,b2a5320f8d3c6a4e9c4dea6021969482e29804e098f3464741aef5d53e626435,P1,OK,,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 51: Car đỏ trên cam03 khớp hộp sau scale, hình học và đáy hợp lý dù thưa điểm do xa."
+lo4,s03f52,p20,Car,b2a5320f8d3c6a4e9c4dea6021969482e29804e098f3464741aef5d53e626435,P1,E6,chinh,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 52: Kiểm lại mẫu QC s03f52:p20: Car vẫn nằm trên dải cây; cùng ca pass3 đã thấy, không tính QC vào ngân sách T4."
+lo4,s03f52,p40,Car,b2a5320f8d3c6a4e9c4dea6021969482e29804e098f3464741aef5d53e626435,P1,E6,chinh,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 53: Car trên dải cây cắt tỉa, không có thân xe trên cam09; cụm LiDAR là thực vật/biên đường."
+lo4,s04f07,p2,Car,b2a5320f8d3c6a4e9c4dea6021969482e29804e098f3464741aef5d53e626435,P1,E6,chinh,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 54: Hộp Car bao đoạn rào/dải phân cách trước xe buýt, không bao xe buýt; điểm phẳng thành hàng, không có ô tô trong vùng."
+lo4,s04f07,p3,Car,b2a5320f8d3c6a4e9c4dea6021969482e29804e098f3464741aef5d53e626435,P1,E2,chinh,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 55: Xe xa 49.7 m có thật trên cam09, đáy còn cao hơn nền khoảng 0.42 m. Đây là lệch đáy lẻ sau scale, không phải cả class lại sai size."
+lo4,s04f07,p7,Car,b2a5320f8d3c6a4e9c4dea6021969482e29804e098f3464741aef5d53e626435,P1,E6,chinh,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 56: Car vùng rào/dải phân cách trước xe buýt; không thấy ô tô đúng vị trí hộp, điểm là bề mặt rào rời rạc."
+lo4,s04f27,p5,Car,b2a5320f8d3c6a4e9c4dea6021969482e29804e098f3464741aef5d53e626435,P1,OK,,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 57: Car trắng rõ trên cam03, sau scale đủ thân và đáy gần nền; kích thước sát biên nhưng không thấy co đồng loạt còn lại."
+lo4,s05f09,p4,Car,b2a5320f8d3c6a4e9c4dea6021969482e29804e098f3464741aef5d53e626435,P1,E8,nhe,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 58: Car xa bị xe đen đi ngang sát camera che phần lớn; vẫn thấy xe trắng phía sau, không xóa theo mật độ 32 điểm."
+lo5,s01f18,p19,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,E6,chinh,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 64: Cyclist vùng hàng cây trên cam01, không thấy xe đạp trong hộp; có người ở bên cạnh nhưng không khớp vùng điểm. Cần thận trọng giữa box ma và lệch tâm."
+lo5,s01f40,p4,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,E8,nhe,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 65: Cyclist rất xa bị xe trắng sát camera che kín; không thể xác nhận class qua ảnh này, ghi che khuất thay vì kết luận box ma từ 13 điểm."
+lo5,s01f40,p19,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,E6,chinh,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 66: Car chiếu vào dải cây/cột giữa đường, xe trắng thấy ở ngoài hộp; cụm 208 điểm chủ yếu thực vật, không có thân xe trong vùng."
+lo5,s02f33,p21,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,OK,,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 67: Car SUV đen trên cam03 khớp hộp, 87 điểm đúng mặt xe, gap 0.26 m chấp nhận kiểm nhanh."
+lo5,s04f58,p10,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,OK,,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 68: Cyclist có người/xe tại vùng cam01, điểm đứng rõ; cùng box pass3 đã xác nhận, QC được ghi riêng."
+lo5,s05f19,p1,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,OK,,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 69: Car trắng trên cam09 có thật, điểm tạo mặt thân xe và hộp phủ đúng vùng; không thấy lệch lớn."
+lo5,s05f19,p3,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,E6,chinh,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 70: Hộp Car ôm hàng cây thấp/dải phân cách trước các xe đỗ; điểm là tán cây và không có ô tô trong chính vùng hộp."
+lo5,s05f19,p12,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,E6,chinh,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 71: Car 39.7 m chỉ có 16 điểm bên hàng cây, không thấy thân xe trên cam05; ứng viên box ma xa, độ chắc vừa."
+lo5,s05f19,p17,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,OK,,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 72: Van/Car thật sau dải cây; Side ôm cụm thân, camera không cho thấy hộp lơ lửng. Gap 0.49 m có thể do nền vỉa hè cao hơn đường trong vành ground, không hạ z theo cờ E2 đơn lẻ."
+lo5,s05f19,p27,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,E6,chinh,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 73: Cyclist cam07 bao cây/trụ trước hàng hoa, không có người và xe đạp; cụm điểm đứng là cây, không nên hạ z theo E2."
+lo6,s01f56,p18,Cyclist,9bb17b1665884c76a43f3118c79b823d626d9cb779165f847f98052a5db36775,P1,E6,chinh,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 79: Cyclist chiếu vào trụ/cây ở hàng hoa, không có người/xe đạp; không tiếp tục hạ z để giữ box ma."
+lo6,s02f34,p1,Car,9bb17b1665884c76a43f3118c79b823d626d9cb779165f847f98052a5db36775,P1,OK,,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 80: Car đỏ xa nhìn rõ cam03, hộp khớp thân, mật độ thấp do 44.8 m nhưng vẫn có vật thật."
+lo6,s02f34,p5,Pedestrian,9bb17b1665884c76a43f3118c79b823d626d9cb779165f847f98052a5db36775,P1,E6,chinh,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 81: Pedestrian cam03 bao thân cây/trụ, không có người; 14 điểm là đối tượng nền, không chỉ là sai đáy."
+lo6,s02f34,p10,Cyclist,9bb17b1665884c76a43f3118c79b823d626d9cb779165f847f98052a5db36775,P1,E6,chinh,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 82: Cyclist bao trụ/hộp điện ven đường trên cam05; không có người và xe đạp, điểm thuộc vật thể nền tĩnh."
+lo6,s02f34,p20,Car,9bb17b1665884c76a43f3118c79b823d626d9cb779165f847f98052a5db36775,P1,E6,chinh,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 83: Car nằm trong hàng cây phía sau đường, không có xe trong vùng chiếu cam06; điểm dồn một phía theo cây."
+lo6,s03f57,p14,Car,9bb17b1665884c76a43f3118c79b823d626d9cb779165f847f98052a5db36775,P1,E6,chinh,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 84: Car xa 44 m bao dải cây cắt tỉa, không thấy thân xe; cụm điểm rời rạc của cây."
+lo6,s03f57,p20,Car,9bb17b1665884c76a43f3118c79b823d626d9cb779165f847f98052a5db36775,P1,E8,nhe,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 85: Car xa bị Mercedes phía trước che phần lớn; camera có dòng xe và hình học không có sai lớn rõ, ghi occluded."
+lo6,s03f57,p28,Car,9bb17b1665884c76a43f3118c79b823d626d9cb779165f847f98052a5db36775,P1,E6,chinh,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 86: Car bao dải cây thành tầng, điểm hình lưới/đường thẳng của thực vật, không có thân xe trên cam06."
+lo6,s03f57,p38,Car,9bb17b1665884c76a43f3118c79b823d626d9cb779165f847f98052a5db36775,P1,E6,chinh,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 87: Car chiếu vào bụi cây và mặt tiền tòa nhà cạnh xe buýt, không bao xe buýt; không có ô tô đúng vùng hộp."
+lo6,s04f47,p1,Car,9bb17b1665884c76a43f3118c79b823d626d9cb779165f847f98052a5db36775,P1,E8,nhe,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 88: Car bị xe đỏ sát camera che phần thân/bánh; không đủ nhìn đáy để kết luận cờ ground. Ghi che khuất và giữ thận trọng với gap 0.43 m."
+lo6,s04f47,p9,Car,9bb17b1665884c76a43f3118c79b823d626d9cb779165f847f98052a5db36775,P1,OK,,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 89: SUV đen có thật trên cam09, hộp phủ đúng thân; Top/Side có 137 điểm và đáy sát ground."
+lo6,s05f41,p18,Car,9bb17b1665884c76a43f3118c79b823d626d9cb779165f847f98052a5db36775,P1,OK,,"AI hỗ trợ xem local camera/Top/Side, kiểm nhanh xấp xỉ, card 90: Xe van/Car thật trong vùng cam01, dù giao lộ có che khuất một phần; hộp và cụm điểm phù hợp kiểm nhanh, không có lỗi chính rõ."

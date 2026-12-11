@@ -1,18 +1,16 @@
-# TK-4 · Ứng viên E6 đơn lẻ ở lô không cờ cả lô
+# TK-4 · Cyclist trên bụi cây dù nhiều điểm
 
 - **Mã:** TK-4
 - **Batch:** lo5
-- **Mức:** chinh (ưu tiên kiểm, chưa phân xử lỗi thật)
+- **Mức:** chinh
 - **Trạng thái:** mở
 - **Kiểu:** E6
-- **Hiện tượng:** s02f33:p2 có 1 điểm trong hộp (<5),
-  cự ly 18.03 m, cần phân biệt box ma với khuất/thưa điểm.
-- **Bằng chứng:** flags.csv, rule_points; lo5 không cảnh báo cả lô ở cả trước/sau sửa.
-  Chưa có dòng opened=Y, chưa xem camera, không gọi đây là E6 đã xác nhận.
-- **Ví dụ:** s02f33:p2, Car,
-  xyz=(17.9927,-1.1949,-0.6653), đáy -1.4105 m.
-- **Tác động:** Một ứng viên được nêu; lo5 Car có 10/123 cờ E6 tự động,
-  chưa biết bao nhiêu box ma thật. Không suy rộng thành L-OTHER toàn lô.
-- **Đề nghị:** P1 mở camera + Top/Side để phân biệt xe thật, che khuất và hàng rào;
-  chỉ xóa nếu không có vật thật; gửi đội model phân tích khi đã phân xử.
-- **Đã làm:** Ghi phiếu ứng viên, không xóa box, không sửa lô sạch theo script.
+- **Hiện tượng:** Cyclist s05f19:p23 ở 4,46 m có 512 điểm, nhưng tâm chiếu ở cả cam01/cam06 nằm trong bụi cây, không có người/xe đạp.
+- **Bằng chứng:** audit_log.csv dòng 41 và dòng mở lại cuối log; local/review_sheets/review-60-alternate.jpg giữ local, không commit ảnh.
+- **Ví dụ:** s05f19:p23, Cyclist; xem thêm s01f18:p13 cùng kiểu box cây.
+- **Tác động:** Phép kiểm thưa điểm bỏ sót; lo5 QC có 5/10 E6. Đây là lỗi lẻ model tái diễn nhiều lô, không thành L-OTHER riêng lo5.
+- **Đề nghị:** Bổ sung negative mining cây/cột/rào, kết hợp ảnh camera và phân bố chiều cao thay vì chỉ ngưỡng số điểm.
+- **Đã làm:** Xác minh thêm hai camera, tính thêm 1 lượt T4; giữ lỗi lẻ trong ticket/QC, không sửa cả lô sạch hoặc xóa hàng loạt theo thống kê.
+
+Phương pháp: AI hỗ trợ xem camera/Top/Side local; kiểm nhanh xấp xỉ theo yêu cầu
+chủ repo. Không đính kèm ảnh VF vào Git; không gọi đây là kết luận Gold của Coach.

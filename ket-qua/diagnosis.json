@@ -1,6 +1,6 @@
 {
   "group": "T005",
-  "status": "draft_pending_T4_QC_T7",
+  "status": "T4_QC_local_review_complete_pending_T7",
   "lots": {
     "lo1": {
       "flag": true,
@@ -10,10 +10,10 @@
         "dx": -0.4,
         "dy": 0.35
       },
-      "evidence": "Car/Cyclist đề xuất dịch ngang gần nhau; điểm trong Car tăng 25086 lên 36310; sau sửa còn L-Z Cyclist median gap 0.3135 m, chưa xác nhận nguyên nhân. Đây là giả thuyết tự động; 0 box đã mở, 0 box QC đã chấm.",
-      "verdict": "Hold",
-      "root_cause": "quy trình",
-      "opened": 0,
+      "evidence": "L-XY xác nhận trên 2/3 box T4: Car s01f59:p15 và Cyclist s03f49:p7. Car points 25086→36310 sau dịch (-0.4,+0.35). QC có E6 5/8; 4/4 Cyclist QC là cây/đối tượng nền, giải thích cảnh báo L-Z còn lại trên tập nhãn sai class/box ma, không hạ thêm z. Đã xem 5 lượt T4 local và 8 QC, kết quả xấp xỉ; chưa có Gold/đáp án Coach.",
+      "verdict": "Release",
+      "root_cause": "nhãn",
+      "opened": 5,
       "final_file": "lo1_fixed.json"
     },
     "lo2": {
@@ -21,10 +21,10 @@
       "type": "L-NONE",
       "scope": "",
       "fix": {},
-      "evidence": "Không có dấu hiệu hệ thống đủ ngưỡng; chỉ 3 cặp yaw và 2 Bus nên không suy rộng. Chưa kiểm trực quan. Đây là giả thuyết tự động; 0 box đã mở, 0 box QC đã chấm.",
-      "verdict": "Hold",
-      "root_cause": "quy trình",
-      "opened": 0,
+      "evidence": "Không dấu hiệu lỗi hình học đồng loạt. Ba Car T4 gần đều có vật thật, hộp hợp lý; QC 9 box: 5 OK, 1 E2, 3 E8. Lỗi đáy T4 có hai chiều ngược nhau, không áp dz toàn lô. Đã xem 5 lượt T4 local và 9 QC, kết quả xấp xỉ; chưa có Gold/đáp án Coach.",
+      "verdict": "Release",
+      "root_cause": "model",
+      "opened": 5,
       "final_file": ""
     },
     "lo3": {
@@ -32,10 +32,10 @@
       "type": "L-NONE",
       "scope": "",
       "fix": {},
-      "evidence": "Cyclist ngược Car 7/17=41.18%, nhưng chỉ cao hơn median đối chứng khoảng 18.3 điểm %, chưa đủ ngưỡng +20 điểm %. Chưa kiểm camera. Đây là giả thuyết tự động; 0 box đã mở, 0 box QC đã chấm.",
-      "verdict": "Hold",
-      "root_cause": "quy trình",
-      "opened": 0,
+      "evidence": "Không xác nhận lỗi cả lô. Yaw Cyclist-Car 7/17=41.18%, chênh peer 18.3 điểm %, dưới ngưỡng +20. Camera cho thấy Cyclist đỗ/đi khác chiều và có lỗi class lẻ. QC E6 5/11, E4 2/11 giống điểm yếu model ở lô khác, không đảo yaw cả class. Đã xem 5 lượt T4 local và 11 QC, kết quả xấp xỉ; chưa có Gold/đáp án Coach.",
+      "verdict": "Release",
+      "root_cause": "model",
+      "opened": 5,
       "final_file": ""
     },
     "lo4": {
@@ -48,10 +48,10 @@
         "scale_h": 1.1764705882352942,
         "keep_base": true
       },
-      "evidence": "Car n=135; cả ba chiều co, trong Bảng 4.3 tăng 0/135 lên 87/135 sau scale 1/0.85; E3 48 xuống 1. Chưa xác nhận trực quan. Đây là giả thuyết tự động; 0 box đã mở, 0 box QC đã chấm.",
-      "verdict": "Hold",
-      "root_cause": "quy trình",
-      "opened": 0,
+      "evidence": "L-SIZE Car: 3/3 box T4 co đồng hướng. Scale 1/0.85 giữ đáy cho 135 Car đưa E3 48→1 và trong Bảng 4.3 0→87/135. Hai Car QC s03f52:p12, s04f27:p5 xác minh hình học sau sửa; E6 5/10 là lỗi lẻ nền/cây còn lại. Đã xem 5 lượt T4 local và 10 QC, kết quả xấp xỉ; chưa có Gold/đáp án Coach.",
+      "verdict": "Release",
+      "root_cause": "nhãn",
+      "opened": 5,
       "final_file": "lo4_fixed.json"
     },
     "lo5": {
@@ -59,10 +59,10 @@
       "type": "L-NONE",
       "scope": "",
       "fix": {},
-      "evidence": "Không cờ cả lô; Pedestrian n=10, median_gap=0.494 m nhưng median_base lệch REF chỉ 0.127 m. Không đủ để sửa toàn lô; cần kiểm dốc/đường. Đây là giả thuyết tự động; 0 box đã mở, 0 box QC đã chấm.",
-      "verdict": "Hold",
-      "root_cause": "quy trình",
-      "opened": 0,
+      "evidence": "Không lỗi cả lô đủ bằng chứng. Car gần và Cyclist thật không lệch hệ thống; nhiều nhãn khác nằm trên cây. QC E6 5/10, tương đương các lô khác; một cờ E2 trên nền vỉa hè cao được bỏ sau xem camera/Side. Đã xem 6 lượt T4 local và 10 QC, kết quả xấp xỉ; chưa có Gold/đáp án Coach.",
+      "verdict": "Release",
+      "root_cause": "model",
+      "opened": 6,
       "final_file": ""
     },
     "lo6": {
@@ -72,11 +72,12 @@
       "fix": {
         "dz": -0.5
       },
-      "evidence": "Car median_base -1.2297 lên -1.7297 m, median_ground_gap 0.5178 xuống 0.0178 m; sau dz=-0.5 không cờ cả lô. Chưa xác nhận trực quan. Đây là giả thuyết tự động; 0 box đã mở, 0 box QC đã chấm.",
-      "verdict": "Hold",
-      "root_cause": "quy trình",
-      "opened": 0,
+      "evidence": "L-Z xác nhận rõ trên Car gần s05f41:p1,p7: gap gốc +0.63/+0.57 m. dz=-0.5 đưa median gap Car 0.5178→0.0178 m, không còn cờ lô; hai Car khác sau sửa được kiểm. QC E6 7/12 là cột/cây/đối tượng nền, cùng họ lỗi model ở lo1/3/4/5. Đã xem 5 lượt T4 local và 12 QC, kết quả xấp xỉ; chưa có Gold/đáp án Coach.",
+      "verdict": "Release",
+      "root_cause": "nhãn",
+      "opened": 5,
       "final_file": "lo6_fixed.json"
     }
-  }
+  },
+  "review_method": "AI-assisted local camera projection + Top/Side LiDAR, approximate visual triage requested by owner; not a new CVAT review session"
 }

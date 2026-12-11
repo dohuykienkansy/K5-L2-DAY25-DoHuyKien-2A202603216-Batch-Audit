@@ -4,9 +4,9 @@
 
 36 frame, 1.060 box ≤50 m trước sửa. Script sinh 516 cờ E2/E3/E6 (một box có thể
 nhiều cờ); sau ba phép thử còn 397 cờ. Đây là số cảnh báo, **không phải số lỗi thật**.
-Ba giả thuyết nổi bật: lo1 dịch ngang, lo4 Car co kích thước, lo6 lệch z.
+Ba lệch hình học được đối chiếu: lo1 dịch ngang, lo4 Car co kích thước, lo6 lệch z.
 Không đổ lỗi model cho các biến đổi đồng loạt trước khi Coach công bố.
-Các bản sửa đều đang chờ xác minh trực quan; lo1 còn tín hiệu L-Z Cyclist sau sửa.
+Các bản sửa đã được xem camera/Top/Side local; lo1 còn tín hiệu L-Z Cyclist cần diễn giải theo lỗi model, không sửa thêm z.
 
 ## 2. Class × khoảng cách × lô
 
@@ -39,16 +39,16 @@ Nguồn `flags.csv` ghép `read_lot(data/lo*/prelabel.json)`; số đo nhãn, kh
 
 ## 3. Nguyên nhân gốc và phạm vi kết luận
 
-| Lô | Giả thuyết nguyên nhân | Bằng chứng / điều chưa biết |
+| Lô | Nhận định gốc | Bằng chứng kiểm local |
 | --- | --- | --- |
-| lo1 | nhãn/quy trình: dịch cùng vector | Hai class tăng hỗ trợ điểm; chưa biết biến đổi Coach |
-| lo2 | model hoặc đa dạng vật thể thật | 8/30 Cyclist cờ E3, chỉ 2 Bus; chưa kiểm class/camera |
-| lo3 | hướng giao thông hoặc model yaw | 7/17 cặp trái hướng; chưa xem camera để phân xử |
-| lo4 | nhãn/quy trình: scale đồng loạt | 135 Car, E3 48→1; không sửa Cyclist |
-| lo5 | model/ground proxy, mẫu ít | Pedestrian 7/10 E2; chưa phân biệt dốc với đáy sai |
-| lo6 | nhãn/quy trình: z toàn lô | dz=-0,5 đưa gap Car 0,518→0,018 m |
+| lo1 | nhãn: dịch ngang; lỗi model còn lại | Car/Cyclist thật khớp điểm hơn sau dịch; E6 5/8 QC là cây/đối tượng nền |
+| lo2 | model: lỗi lẻ, không lỗi hình học cả lô | 5/9 OK, 1 E2 và 3 E8; các xe T4 gần đều có thật |
+| lo3 | model: E6/E4 và che khuất | QC có 2 Car nhầm người/xe máy; không đủ chênh peer để đảo yaw |
+| lo4 | nhãn: scale Car; model: box ma còn lại | 3 box T4 cùng co; 2 Car thật QC xác minh sau scale; E3 48→1 |
+| lo5 | model và sai số ground cục bộ | Cyclist 512 điểm là bụi cây; một cờ E2 trên nền cao bị bác sau xem ảnh |
+| lo6 | nhãn: z toàn lô; model còn lại | Hai Car gần xác nhận treo cao; sau dz=-0,5, Car khác khớp thân; E6 trên cột/cây |
 
-Root cause trong diagnosis hiện là `quy trình` vì chưa hoàn tất bằng chứng T4/QC,
+Root cause của lỗi hình học đã sửa là giả thuyết `nhãn`; lỗi lẻ còn lại là `model`,
 không khẳng định model/cảm biến gây ra mọi cờ. Chưa có dữ liệu chứng minh lỗi cảm biến.
 
 ## 4. Đối chiếu ≥2 điểm yếu Day 24
@@ -61,15 +61,38 @@ Các số Day24 dưới đây là nội dung hồ sơ đã có, không phải đ
    có tính hệ thống khác hẳn lỗi lẻ, nhưng sau sửa vẫn có E2 lẻ do proxy ground/dốc.
 2. **E6 box ma và điểm thưa:** Day24 xóa các box hàng rào/dải phân cách, gồm
    s02f10:p11, s05f13:p19, s05f42:p9. Day25 lo1 E6 trước sửa 18/219, giảm rõ
-   sau dịch; không suy mọi E6 là box ma vì box bị dịch cũng hụt điểm. TK-4 chỉ là ứng viên.
+   sau dịch; không suy mọi E6 là box ma vì box bị dịch cũng hụt điểm. TK-4 đã được đối chiếu thêm hai camera local; không dựa riêng vào ngưỡng điểm.
 3. **E5 không thể bắt bằng kiểm box có sẵn:** Bus s02f10:m1 ở 18,6 m không có trong
    pre-label Day24. Day25 chưa quét ảnh toàn frame nên không có cơ sở nói E5=0.
 4. **Dải xa cần xem riêng:** Day24 QC ghi s05f42:p21 ở 49,54 m chỉ 8 điểm và E7~0,35 m;
    bảng phân tầng Day25 cho phép chọn ưu tiên dải xa, không đánh đồng thưa điểm với vật giả.
 
-## 5. Chưa xem
+## 5. Kết quả kiểm trực quan local
 
-Chưa mở Top/Side/camera của 6 lô, chưa chấm 60 QC, chưa đối chiếu đáp án T7 và
-chưa phản biện thực tế. E1/E4/E5/E8, class Bus/Truck ít mẫu, dải xa và L-Z còn lại
-ở lo1 phải được kiểm tiếp. Không báo precision, recall, % lỗi thật hoặc mức cải thiện
-công sửa 6 lô khi chưa có nhãn chuẩn.
+Đã chấm 60 mẫu có AI hỗ trợ xem camera/Top/Side, theo yêu cầu kiểm nhanh xấp xỉ.
+T4 31 lượt, gồm một lần xem lại Cyclist lo5 s05f19:p23 bằng hai camera.
+
+| Lô | QC | Chính | Nhẹ | Nặng | E6 | Quyết định |
+| --- | --- | --- | --- | --- | --- | --- |
+| lo1 | 8 | 6 | 1 | 0 | 5/8 (62.5%) | Release |
+| lo2 | 9 | 1 | 3 | 0 | 0/9 (0.0%) | Release |
+| lo3 | 11 | 8 | 1 | 0 | 5/11 (45.5%) | Release |
+| lo4 | 10 | 6 | 1 | 0 | 5/10 (50.0%) | Release |
+| lo5 | 10 | 5 | 1 | 0 | 5/10 (50.0%) | Release |
+| lo6 | 12 | 7 | 2 | 0 | 7/12 (58.3%) | Release |
+
+27/60 QC được ghi E6; 5 lô có cùng kiểu nhầm cây/cột/rào thành vật thể. Nhiều box
+ma có hàng trăm điểm nên chỉ dùng ngưỡng <5 điểm sẽ bỏ sót. lo5 s05f19:p23 có 512 điểm
+nhưng hai camera đều thấy bụi cây. lo3 có 2 E4: Car thực ra là vùng người/xe máy.
+Các nhận định trên là sàng lọc trực quan xấp xỉ, không phải nhãn Gold.
+
+Không áp thêm dịch z để chữa box cây. Các phán quyết Release dùng cây README sau khi
+đối chiếu lỗi model giữa lô; không nhận dữ liệu hết lỗi. Xem decision.md để biết lý do
+khác gợi ý Rework của summary chỉ xét mã lặp trong từng lô.
+
+## 6. Chưa kiểm
+
+Chưa kiểm hết toàn bộ 1.061 box cuối, chưa quét độc lập mọi camera để phát hiện E5,
+chưa có Gold/đáp án T7 và chưa có phiên phản biện. Một số mục xa/che khuất còn
+độ chắc vừa, đã nêu trong note. Chủ repo cho phép chuyển từ CVAT sang ảnh/LiDAR local;
+không nhận đã hoàn thành 6 task hay 60 lượt QC trong giao diện CVAT.

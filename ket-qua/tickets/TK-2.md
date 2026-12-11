@@ -1,15 +1,16 @@
-# TK-2 · Car co kích thước đồng loạt
+# TK-2 · Car bị co kích thước
 
 - **Mã:** TK-2
 - **Batch:** lo4
-- **Mức:** chinh (ưu tiên kiểm, chưa chấm mức lỗi trực quan)
+- **Mức:** chinh
 - **Trạng thái:** mở
 - **Kiểu:** L-SIZE
-- **Hiện tượng:** Median Car 3,5398/1,4863/1,2741 m; 0/135 trong Bảng 4.3 và 48/135 cờ E3.
-- **Bằng chứng:** batch_report.json → lo4.evidence.statistics, batch_report_sau_sua.json;
-  audit_log.csv dòng 11 (tính header=1) chỉ pass1/opened=N, không phải lượt xem camera.
-- **Ví dụ:** s04f07:p6, Car,
-  5.03 m, 2424 điểm, đáy -1.4393 m. Chưa mở CVAT.
-- **Tác động:** Thử scale 1/0,85 cho 135 Car, giữ đáy; E3 xuống 1/135, chưa kiểm trực quan.
-- **Đề nghị:** Kiểm Side để giữ đáy; đối chiếu ≥2 box khác sau sửa và xác nhận hệ số trước khi khóa.
-- **Đã làm:** Thử scale 1/0,85 cho 135 Car, giữ đáy; E3 xuống 1/135, chưa kiểm trực quan. Đo bằng script, chưa có xác nhận Coach/T7.
+- **Hiện tượng:** 135 Car: median l/w/h 3,5398/1,4863/1,2741 m, 0/135 trong bảng, 48/135 cờ E3; 3/3 box T4 co cùng hướng.
+- **Bằng chứng:** batch_report.json; audit_log.csv dòng 35, 36; qc.csv có hai box xác minh, và fix_log.csv.
+- **Ví dụ:** s04f07:p6, s04f27:p7, s05f09:p23; Car QC s03f52:p12 và s04f27:p5 xác minh sau scale.
+- **Tác động:** Car bị cắt phần thân/nóc, sai không gian chiếm chỗ; không thay class khác.
+- **Đề nghị:** Kiểm hệ số scale trong chuỗi xuất nhãn và quy ước giữ đáy khi đổi chiều cao.
+- **Đã làm:** Giữ scale 1/0,85 cho l/w/h, keep_base=true; E3 48→1, trong bảng 0→87/135. Box ma còn lại không được coi là size đã sửa hỏng.
+
+Phương pháp: AI hỗ trợ xem camera/Top/Side local; kiểm nhanh xấp xỉ theo yêu cầu
+chủ repo. Không đính kèm ảnh VF vào Git; không gọi đây là kết luận Gold của Coach.

@@ -40,9 +40,11 @@ def build():
         audit = list(csv.DictReader(f))
     qc_n = Counter(r["lot"] for r in qc)
     opened = Counter(r["lot"] for r in audit if r["opened"] == "Y")
+    graded = Counter(r["lot"] for r in qc if r["reviewer"] and r["code"])
+    e6 = Counter(r["lot"] for r in qc if r["code"] == "E6")
     target = OUT / "present.pdf"
     c = canvas.Canvas(str(target), pagesize=(W,H), pageCompression=1)
-    c.setTitle("DAY25 T005 - Kết quả tự động, chờ T4/QC/T7")
+    c.setTitle("DAY25 T005 - Hoàn tất T4/QC local, chờ T7")
     c.setAuthor("Đỗ Huy Kiên - 202603216 - K5-L2")
 
     def para(text, x, y, width=W-2*M, size=15, color=INK, bold=False):
@@ -61,7 +63,7 @@ def build():
         para(title, M, H-57, size=28, bold=True)
         para(subtitle, M, H-100, size=13, color=MUTED)
         c.setFont("Body",10); c.setFillColor(MUTED)
-        c.drawString(M,18,"T005 · P1 · K5-L2 · 202603216 | Bản đo tự động - chờ T4/QC/T7")
+        c.drawString(M,18,"T005 · P1 · K5-L2 · 202603216 | AI hỗ trợ kiểm local xấp xỉ - chờ T7")
         c.drawRightString(W-M,18,f"{number} / 5")
 
     def grid(headers, rows, widths, y, size=14):
@@ -85,7 +87,7 @@ def build():
     def m(source,lot,cls="Car"):
         return source[lot]["evidence"]["statistics"][cls]
 
-    header(1,"Ba giả thuyết lỗi cả lô từ số đo","36 frame · 1.060 box ≤50 m trước sửa · các bản sửa vẫn chờ kiểm trực quan")
+    header(1,"Ba lỗi hình học được đối chiếu local","36 frame · 1.060 box ≤50 m trước sửa · 31 lượt T4 và 60 QC có AI hỗ trợ quan sát")
     rows=[]
     measures={
         "lo1":f"Car: {m(before,'lo1')['shift_search']['points_before']:,} / {m(after,'lo1')['shift_search']['points_before']:,} điểm",
@@ -98,17 +100,17 @@ def build():
     for lot in before:
         rows.append([lot,before[lot]["type"],measures[lot],fixes.get(lot,"Không sửa"),after[lot]["type"]])
     y=grid(["Lô","Cờ gốc","Trước / sau hoặc bằng chứng","Phép thử","Cờ sau"],rows,[50,88,310,270,154],405)
-    para("lo1 còn L-Z Cyclist (median gap +0,3135 m). Không hạ tiếp z chỉ để hết cờ.",M,y-18,size=14,color=AMBER)
+    para("lo1 còn cờ L-Z Cyclist; mẫu QC cho thấy nhãn trên cây/đối tượng nền. Giữ dx/dy, không hạ tiếp z.",M,y-18,size=14,color=AMBER)
     c.showPage()
 
-    header(2,"Ngân sách: đã mở 0 / 40 lượt","Nhật ký hiện chỉ có pass1/opened=N. Bảng dưới phân biệt dự kiến với đã thực hiện.")
+    header(2,f"Ngân sách: đã mở {sum(opened.values())} / 40 lượt","18 pass2 + 12 pass3 + 1 lần xem lại camera khác. Phương án local theo yêu cầu chủ repo.")
     rows=[]
     for lot in before:
         allocation=7 if lot in {"lo1","lo2","lo3","lo6"} else 6
-        rows.append([lot,allocation,"3 / 2",opened[lot],f"0 / {qc_n[lot]}"])
+        rows.append([lot,allocation,"3 / 2",opened[lot],f"{graded[lot]} / {qc_n[lot]}"])
     y=grid(["Lô","Hạn mức","T4 dự kiến pass2 / pass3","T4 mở thực tế","QC chấm / rút"],rows,[75,125,290,170,212],405)
-    y=para("Dự kiến T4: 18 lượt xác nhận + 12 lượt xác minh = 30, còn 10 dự phòng.",M,y-18,size=16,bold=True)
-    para("60 QC đã có SHA256 đúng file cuối, chưa chấm. T1 dùng frame Day24, tốn 0 lượt của 6 lô.",M,y-12,size=14)
+    y=para("Thực dùng 31 lượt, còn 9 dự phòng. Lần mở lại: lo5 s05f19:p23, hai camera xác nhận bụi cây.",M,y-18,size=16,bold=True)
+    para("60/60 QC đã chấm, đúng SHA256 file cuối. T1 dùng frame Day24, tốn 0 lượt của 6 lô.",M,y-12,size=14)
     c.showPage()
 
     header(3,"Script tìm tín hiệu, cần người phân xử","516 cờ box trước sửa, 397 sau sửa. Một box có thể mang nhiều cờ, không phải số lỗi thật.")
@@ -119,26 +121,26 @@ def build():
         ["yaw","n≥5; ngược>40% và vượt peer ≥20 điểm %","lo3 chỉ vượt 18,3 điểm %, chưa đảo yaw"],
         ["ecodes","Tỷ lệ E2/E3/E6 theo class và peer","Bằng chứng phụ; không tự suy lỗi cả lô"]]
     y=grid(["Luật","Điều kiện chính","Quan sát"],rows,[130,410,332],405,size=13)
-    para("Nguy cơ báo nhầm: centroid lo2 lệch tự nhiên, đường dốc, class ít mẫu. Bỏ sót E1 180°, E4, E5, E8: cần camera và quét toàn frame.",M,y-15,size=14,color=AMBER)
+    para("Bỏ sót đã thấy: Cyclist lo5 s05f19:p23 có 512 điểm nhưng là bụi cây. Báo nhầm E2 có thể do nền vỉa hè cao. Camera bổ sung E4/E8, chưa quét hết E5.",M,y-15,size=14,color=AMBER)
     c.showPage()
 
-    header(4,"Quyết định hiện tại: Hold cả 6 lô","Hold vì chưa đủ bằng chứng kiểm. L-NONE chỉ có nghĩa chưa phát hiện tín hiệu tự động đủ ngưỡng.")
-    rows=[[lot,diagnosis["lots"][lot]["verdict"],"quy trình",f"QC 0/{qc_n[lot]} · chưa xem camera"] for lot in before]
-    y=grid(["Lô","Quyết định","Nguyên nhân Hold","Bằng chứng còn thiếu"],rows,[80,150,190,452],405,size=14)
-    y=para("Điều tôi bỏ sót: E5 vật chưa có box và tính đối xứng 180° của yaw không thể kết luận từ số cờ.",M,y-16,size=15,bold=True)
-    y=para("Chưa có đáp án T7 hoặc phiên chất vấn. Chưa có quyết định đổi sau khi mở box; không dựng tình huống giả.",M,y-8,size=14)
-    para("Giữ Hold: 0/60 QC đã chấm. Không tạo verdict_revised.json hoặc tag khóa/nộp trước khi đủ bằng chứng.",M,y-8,size=14,color=AMBER)
+    header(4,"Release theo đối chiếu lỗi model giữa lô","Gợi ý Rework của summary chỉ xét một lô. Quyết định cuối dùng thứ tự cây README.")
+    rows=[[lot,diagnosis["lots"][lot]["verdict"],diagnosis["lots"][lot]["root_cause"],f"QC {graded[lot]}/{qc_n[lot]} · E6 {e6[lot]}/{qc_n[lot]}"] for lot in before]
+    y=grid(["Lô","Quyết định","Nhận định gốc","Bằng chứng QC"],rows,[80,150,190,452],405,size=14)
+    y=para("Điều tôi bỏ sót: box cây vẫn có 512 điểm; nhiều điểm không chứng minh đúng class hay có vật thật.",M,y-16,size=15,bold=True)
+    y=para("Nháp Hold chuyển Release sau kiểm local, trước khóa. E6 ở 5 lô: 45,5–62,5%, cùng kiểu cây/cột/rào; ghi lỗi model thay vì suy L-OTHER riêng.",M,y-8,size=14)
+    para("Chưa có đáp án T7/phiên phản biện. Không nhận đã hết lỗi lẻ hoặc đã có đối soát Gold.",M,y-8,size=14,color=AMBER)
     c.showPage()
 
-    header(5,"Tin model khi có đối chứng và kiểm độc lập","T1 là đối chiếu lại nhãn Day24; Day25 là sàng lọc lô, chưa có Gold hay QC trực quan.")
+    header(5,"Tin model khi có đối chứng và kiểm trực quan","T1 đối chiếu nhãn Day24; T4/QC local có AI hỗ trợ, kiểm nhanh xấp xỉ, chưa có Gold.")
     for x,value,label in [(M,"81,25%","Công tiết kiệm T1: 4,5 / 24"),
                            (355,"516 / 397","Cờ trước / sau 3 phép thử"),
-                           (665,"0 / 60","QC đã chấm / đã rút")]:
+                           (665,"60 / 60","QC đã chấm / đã rút")]:
         para(value,x,380,width=260,size=40,bold=True,color=TEAL)
         para(label,x,318,width=260,size=15)
     y=para("Day24: E2 nguồn T giảm 5→1; Bus s02f10:m1 bị bỏ sót hoàn toàn trong pre-label. Score cao và ít cờ vẫn không chứng minh không thiếu vật.",M,255,size=18)
-    y=para("Day25: lo4 Car E3 48→1, lo6 gap 0,518→0,018 m giúp chọn phép sửa thử. lo1 còn cờ L-Z: cần kiểm trước khi ký Release.",M,y-16,size=18)
-    para("Bài học: so sánh số đo để chọn nơi kiểm, dùng camera/Side và QC độc lập để chốt. Chưa có Gold nên chưa tính mức cải thiện công sửa chuẩn của 6 lô.",M,y-16,size=18,bold=True)
+    y=para("Day25: lo4 Car E3 48→1, lo6 gap 0,518→0,018 m và ảnh/Side hỗ trợ giữ phép sửa. QC ghi 33 lỗi chính, 9 lỗi nhẹ; lỗi model vẫn được giữ trong hồ sơ.",M,y-16,size=18)
+    para("Bài học: so sánh liên lô trước khi sửa đồng loạt; camera phân biệt vật thật với cây. Chưa có Gold nên chưa tính mức cải thiện công sửa chuẩn 6 lô.",M,y-16,size=18,bold=True)
     c.showPage()
     c.save()
     print(f"5 trang, không ảnh dữ liệu -> {target}")

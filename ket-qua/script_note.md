@@ -49,7 +49,17 @@ Grid ±0,95 m không tìm được dịch lớn hơn; XY một class duy nhất 
 Median che mất nhóm thiểu số lỗi và baseline chỉ đáng tin khi phần lớn lô không cùng hỏng.
 Chưa có ground truth 6 lô nên không tính precision/recall hay công sửa còn lại chuẩn.
 
-Đã chuẩn bị `local/review_queue.csv`: 18 đề xuất pass2, 12 đề xuất pass3 khác box,
-60 tra cứu QC. Các đề xuất chưa được mở. `audit_log.csv` chỉ ghi pass1/opened=N.
-Khi kiểm thực tế: ghi Y ở từng lần mở, không ghi đè pass1; kiểm Top+Side+camera,
-≥2 box độc lập sau mỗi phép sửa, rồi mới chấm qc.csv. Tổng T4 theo đề xuất 30≤40.
+Đã thực hiện kiểm nhanh từ local theo yêu cầu chủ repo: 31 lượt T4, 60 QC,
+có AI hỗ trợ quan sát. `local/review_sheets` có đủ camera/Top/Side cho 90 card;
+card 60 được xem lại thêm cam01/cam06 (tính thêm 1 lượt).
+Kết quả xác nhận L-XY lo1, L-SIZE lo4, L-Z lo6. Không xác nhận L-YAW lo3.
+
+Ca cảnh báo nhầm cụ thể: lo5 s05f17:p7 có gap≈0,486 m nhưng camera/Side cho thấy
+xe thật ở nền cao sau dải cây; không hạ z theo ground của vành đường thấp.
+Ca bỏ sót cụ thể: lo3 s05f12:p29 và s05f24:p6 mang nhãn Car nhưng ảnh cho thấy
+người/xe máy; luật hình học không xác nhận E4. Cyclist lo5 s05f19:p23 có 512 điểm
+nhưng cả cam01/cam06 cho thấy bụi cây: rule_points không bắt được E6 này.
+
+Giới hạn: phép chiếu camera phụ thuộc calib và méo ảnh; box xa/che khuất được ghi
+nhận xấp xỉ trong note. Không có Gold và không coi kết quả AI hỗ trợ là đối soát độc lập
+của người học. Không tự suy E5=0 từ mẫu box có sẵn.

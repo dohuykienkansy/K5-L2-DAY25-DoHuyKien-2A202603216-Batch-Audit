@@ -26,24 +26,33 @@ Chỉ chạy khi file đích chưa tồn tại, tránh ghi đè kết quả đã
 ```
 
 Không sửa metadata hoặc bỏ frame. Phép dịch có thể đưa box qua biên 50 m,
-vì vậy mẫu QC phải lấy từ đúng file cuối. Mọi phép sửa vẫn chờ Top/Side/camera.
+vì vậy mẫu QC phải lấy từ đúng file cuối. Các phép sửa đã được kiểm nhanh bằng Top/Side/camera local, có AI hỗ trợ.
 
 ## QC và bàn giao
 
 `review_queue.py` tạo `local/review_queue.csv` gồm tọa độ, pp_id, số điểm, đáy,
 gap và đề xuất mã từ script. Nó **không ghi kết quả chấm** vào qc.csv/audit_log.csv.
-T4 dự kiến 18 box pass2 + 12 box pass3, ít nhất 2 box khác sau mỗi phép sửa;
-60 dòng QC chỉ là mẫu đã rút. Sửa file nhãn sau QC thì backup mẫu rồi rút lại:
+T4 đã xem 31 lượt local: 18 pass2 + 12 pass3 + 1 lần xem lại bằng camera khác.
+60 QC đã chấm, giữ đúng file cuối và SHA256. Đây là AI hỗ trợ quan sát xấp xỉ,
+không phải lượt người học đối soát độc lập hoặc 60 lượt thao tác trong CVAT.
+
+Theo yêu cầu mới của chủ repo, dùng ảnh/LiDAR có sẵn trên máy thay cho tải thêm
+lên Chrome/CVAT. Tạo bản xem và 252 ảnh có nhãn bằng:
 
 ```powershell
-.venv/Scripts/python.exe scripts/qc_sample.py draw data --group T005 --fixed ket-qua --out ket-qua/qc.csv
+.venv/Scripts/python.exe src/local_review.py --annotated local/annotated
 ```
 
-Công cụ draw từ chối ghi đè file có sẵn để bảo vệ phần đã chấm. Không tự đánh OK
-chỉ vì không có cờ. T4/QC/T7 hiện chưa thực hiện, xem
-[việc còn lại](../ket-qua/remaining_work.md). CVAT đang chạy 2.82.1 nhưng
-check_setup.py hiện yêu cầu ≥2.83 và SDK khớp nhánh, trái với guide local đã cũ.
-Không thay guard hoặc nâng server tự động chỉ để thông báo setup thành công.
+Mở `local/annotated/index.html`. Phép chiếu dùng calib và méo ảnh có sẵn,
+ảnh gốc không đổi; các bản ảnh vẫn giữ lỗi lẻ đã ghi QC. Không đưa ảnh vào Git.
+`apply_local_reviews.py` nhận kết quả đã quan sát từ local/review_findings.json,
+không suy OK từ cờ script, và từ chối ghi trùng khi audit đã có lượt mở.
+Một lần mở lại đã được ghi với `--revisit 60`.
+
+Nếu đổi hình học sau QC, backup và rút lại mẫu bằng qc_sample.py draw; không dùng
+mẫu đã chấm với file nhãn khác hash. Xem [trạng thái bàn giao](../ket-qua/remaining_work.md).
+CVAT mới có task lo1 #33; phiên bản server 2.82.1 vẫn dưới guard ≥2.83 của check_setup.
+Phương án local không phụ thuộc server và không thay guard để ép pass setup.
 
 ## PDF 5 trang
 
@@ -55,6 +64,5 @@ Chỉ dùng văn bản/bảng số liệu, không ảnh VF/CVAT/BEV. Cần thêm
 .venv/Scripts/python.exe src/make_presentation.py
 ```
 
-Slide ghi rõ chờ T4/QC/T7, không nhận đã phản biện hay đã nghe đáp án.
-Chỉ sau khi kiểm thực tế, hoàn thiện hồ sơ và checkpoint hợp lệ mới đặt
-`lock-d25`/`submit-d25`. Theo yêu cầu chủ repo, không push.
+Slide dùng số T4/QC thực đã xem và ghi rõ chưa có đáp án T7 hoặc phiên phản biện.
+Theo yêu cầu chỉ commit, không tự tạo tag `lock-d25`/`submit-d25` hoặc push.

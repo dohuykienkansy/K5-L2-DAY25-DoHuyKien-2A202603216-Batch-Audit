@@ -58,3 +58,5 @@
 
 -
 - thay đổi 15:34: triển khai grid hỗ trợ điểm hai class cho L-XY và đối chiếu median peer cho L-Z/L-SIZE vì centroid LiDAR và ngưỡng tuyệt đối gây báo nhầm; giữ nguyên ngân sách 40, chưa có opened=Y. Đây là bổ sung hiện tại, không giả nhận đã push đúng hạn. Các ngưỡng thực chạy được ghi đầy đủ trong script_note.md.
+
+- thay đổi 17:48: chuyển T4/QC sang ảnh và LiDAR local, kiểm nhanh xấp xỉ có AI hỗ trợ theo yêu cầu trực tiếp của chủ repo; không tải thêm lên Chrome/CVAT. Giữ seed T005 và ngân sách 40; thực dùng 31 (thêm 1 lần xem lại Cyclist lo5 qua hai camera), còn 9. Không backdate mốc kiểm hay giả nhận đã có T7.

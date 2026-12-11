@@ -1,29 +1,24 @@
-# Việc cần hoàn tất trước lock-d25 · T005
+# Trạng thái bàn giao DAY25 · T005
 
-Hồ sơ này chưa được khóa/nộp. Không lấy việc đủ file hoặc tests pass thay cho kiểm thực tế.
+## T4/QC đã hoàn tất theo phương án local được yêu cầu
 
-1. **CVAT:** dịch vụ đang chạy 2.82.1; check_setup.py hiện yêu cầu ≥2.83 trong nhánh 2.x,
-   nên đổi SDK sang 2.82 không đủ qua setup. Cần giải quyết phiên bản theo Coach/hạ tầng
-   trước khi khẳng định tương thích. Không tự nâng Docker hay sửa cổng kiểm để bỏ lỗi.
-2. **T1:** phép đo từ snapshot đã tái lập; nếu cần chứng minh thao tác T1 mới, thực hiện
-   10 box đầu và thêm vật thiếu trên task một frame, xuất job và đo lại. Hiện chưa có job đó.
-3. **T4:** mở các box gợi ý trong local/review_queue.csv (18 pass2 + 12 pass3 khác box).
-   Mỗi lần mở ghi thêm dòng opened=Y, pass=2/3, reviewer=P1 vào audit_log.csv, mã/mức
-   theo điều thực thấy. Kế hoạch 30/40 lượt, còn 10 dự phòng. Không chuyển các dòng N
-   pass1 thành Y nếu chưa thực sự mở. Chỉ xác nhận lỗi cả lô khi ≥2/3 box cùng bằng chứng.
-4. **Bản sửa:** lo1/lo4/lo6 là bản thử đo lại. Kiểm sau sửa tối thiểu 2 box khác/lô;
-   cập nhật rechecked trong fix_log.csv. Đặc biệt phân xử L-Z Cyclist lo1, không sửa thêm
-   chỉ để hết cờ. Hoàn tác nếu hình học thực tế xấu hơn. Không sửa lô sạch theo cờ lẻ.
-5. **QC:** qc.csv có 60 box định danh và SHA256 đúng file hiện tại. Sau khi file cuối
-   ổn định, nếu còn đổi hình học thì backup và rút lại. Chấm reviewer/code/level/note
-   từ kiểm trực tiếp, OK để level trống. Hiện 60 dòng chưa chấm, không tự điền OK.
-6. **Kết luận/tickets:** phân xử TK-1…4 bằng bằng chứng thực; cập nhật decision.md,
-   diagnosis.json và báo cáo từ kết quả kiểm. Hold/Rework phải có root_cause đúng.
-7. **Khóa:** chỉ sau khi QC hợp lệ, stage và chạy labkit --checkpoint lock thành công,
-   commit rồi tạo tag lock-d25. Chưa được tạo tag này ở trạng thái hiện tại.
-8. **T7/T8:** nhận đáp án Coach, ghi điều bỏ sót, chất vấn và quyết định giữ/đổi có số.
-   Hoàn thiện slide/báo cáo. Nếu đổi quyết định sau khóa, dùng verdict_revised.json
-   đúng whitelist. Qua checkpoint submit rồi mới commit và tag submit-d25.
+- Đã kiểm camera/Top/Side local có AI hỗ trợ: 31 lượt T4, 60/60 mẫu QC hợp lệ,
+  seed T005, ≥8/lô, đúng SHA256. Kết quả là kiểm nhanh xấp xỉ, chưa có Gold.
+- Giữ 3 file sửa lo1/lo4/lo6; chẩn đoán và quyết định được cập nhật từ bằng chứng.
+- 252 ảnh camera đã vẽ nhãn tại local/annotated/index.html; 90 card xem tại
+  local/review_sheets. Ảnh gốc trong data/ không đổi, toàn bộ ảnh giữ ngoài Git.
+- CVAT đã tạo task lo1 #33/job #33. Chủ repo yêu cầu ngừng tải lên Chrome và dùng
+  dữ liệu sẵn trên máy, nên không tạo nốt 5 task gốc/3 task fixed. Không nhận là
+  đã kiểm các lượt trên giao diện CVAT. Chênh phiên bản 2.82.1 / yêu cầu ≥2.83
+  của check_setup vẫn tồn tại, không cần nâng server để chạy phương án local.
 
-Theo yêu cầu chủ repo: chỉ commit local; không push, không gửi LMS.
-Không backdate commit/push hoặc nhận đã đạt hạn 15:00/17:25 khi không có bằng chứng.
+## Phần còn phụ thuộc Coach hoặc đối soát độc lập
+
+1. Chưa có đáp án T7 hoặc phiên phản biện thực tế; sau khi có, cập nhật điều bỏ sót
+   và dùng verdict_revised.json nếu đổi phán quyết sau một mốc khóa hợp lệ.
+2. Người học có thể đối soát các ca xa/che khuất trong note khi có thêm thời gian.
+   Không có Gold nên chưa báo công sửa chuẩn còn lại hoặc precision/recall 6 lô.
+3. T1 dùng đối chiếu snapshot Day24, chưa phải job export từ thao tác T1 mới.
+4. Theo chỉ dẫn **chỉ commit**, không tự push, tạo tag lock-d25/submit-d25 hay nộp LMS.
+   Mốc submit của labkit vẫn yêu cầu tag lock-d25 theo quy trình lớp. Khi chủ repo
+   muốn thực hiện mốc đó, làm theo SUBMISSION.md; không backdate thời gian push.
