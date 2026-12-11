@@ -1,24 +1,42 @@
-# Trạng thái bàn giao DAY25 · T005
+# Hồ sơ DAY25 và bước bàn giao · T005
 
-## T4/QC đã hoàn tất theo phương án local được yêu cầu
+## Nội dung đã xử lý trước khóa
 
-- Đã kiểm camera/Top/Side local có AI hỗ trợ: 31 lượt T4, 60/60 mẫu QC hợp lệ,
-  seed T005, ≥8/lô, đúng SHA256. Kết quả là kiểm nhanh xấp xỉ, chưa có Gold.
-- Giữ 3 file sửa lo1/lo4/lo6; chẩn đoán và quyết định được cập nhật từ bằng chứng.
-- 252 ảnh camera đã vẽ nhãn tại local/annotated/index.html; 90 card xem tại
-  local/review_sheets. Ảnh gốc trong data/ không đổi, toàn bộ ảnh giữ ngoài Git.
-- CVAT đã tạo task lo1 #33/job #33. Chủ repo yêu cầu ngừng tải lên Chrome và dùng
-  dữ liệu sẵn trên máy, nên không tạo nốt 5 task gốc/3 task fixed. Không nhận là
-  đã kiểm các lượt trên giao diện CVAT. Chênh phiên bản 2.82.1 / yêu cầu ≥2.83
-  của check_setup vẫn tồn tại, không cần nâng server để chạy phương án local.
+- T1 đã rà local 14 bản xem camera/Top/Side: 10 box đầu, Bus m1 và 3 ca nghi ngờ
+  trên frame Day24 s02f10. Chấp nhận bản local sau rà, công 1,5 / 4,5 / 3,0;
+  0 lượt của ngân sách 6 lô. Không gọi đây là export từ CVAT.
+- T4 dùng 31/40 lượt; QC đủ 60/60, seed T005, ≥8/lô, đúng hash file cuối.
+- Giữ 3 file sửa lo1/lo4/lo6; 5 phiếu lỗi, số liệu model và quyết định có bằng chứng.
+- 252 ảnh đã vẽ nhãn ở local/annotated/index.html, 90 card T4/QC và 14 card T1
+  giữ local; ảnh gốc không đổi, ảnh không đưa vào Git.
+- T7: theo phản hồi Coach do học viên cung cấp, ground truth là dữ liệu riêng
+  phục vụ chấm điểm, không công bố. Đã khép việc chờ đáp án; không tự đặt mã lỗi
+  của Coach, không đọc dữ liệu chấm kín và không bịa precision/recall/công sửa Gold.
 
-## Phần còn phụ thuộc Coach hoặc đối soát độc lập
+## Mốc khóa và mốc nộp
 
-1. Chưa có đáp án T7 hoặc phiên phản biện thực tế; sau khi có, cập nhật điều bỏ sót
-   và dùng verdict_revised.json nếu đổi phán quyết sau một mốc khóa hợp lệ.
-2. Người học có thể đối soát các ca xa/che khuất trong note khi có thêm thời gian.
-   Không có Gold nên chưa báo công sửa chuẩn còn lại hoặc precision/recall 6 lô.
-3. T1 dùng đối chiếu snapshot Day24, chưa phải job export từ thao tác T1 mới.
-4. Theo chỉ dẫn **chỉ commit**, không tự push, tạo tag lock-d25/submit-d25 hay nộp LMS.
-   Mốc submit của labkit vẫn yêu cầu tag lock-d25 theo quy trình lớp. Khi chủ repo
-   muốn thực hiện mốc đó, làm theo SUBMISSION.md; không backdate thời gian push.
+Chuẩn bị lock-d25 sau kiểm cấu trúc T1–T6. Sau khóa chỉ hoàn thiện PDF và hai báo cáo
+trong report/team, theo whitelist SUBMISSION.md. Phần tự phản biện T8 được viết
+bằng số liệu hiện có, ghi rõ không phải biên bản một phiên chất vấn trực tiếp.
+Chỉ tạo verdict_revised.json nếu thực sự đổi quyết định sau khóa; hiện giữ nguyên.
+Kết quả kiểm submit và hai mã commit/tag được ghi trong báo cáo nhóm cuối.
+
+## Người học thực hiện
+
+Sau khi soát hồ sơ cuối, tự push trong thư mục repo:
+
+```powershell
+git push --atomic origin main refs/tags/lock-d25 refs/tags/submit-d25
+```
+
+Agent chỉ chuẩn bị commit/tag local, không tự push hoặc nộp LMS. Sau push thành công,
+người học nộp URL fork public theo SUBMISSION.md. Không backdate commit/tag/push hoặc
+nhận đã đạt hạn trên lớp khi không có bằng chứng thời gian push.
+
+## Giới hạn phương pháp đã công khai
+
+T1/T4/QC dùng AI hỗ trợ xem local theo yêu cầu kiểm nhanh xấp xỉ của chủ repo;
+người học chưa đối soát độc lập mọi nhận định. Chưa quét hết E5 trên toàn quần thể.
+CVAT mới có task lo1 #33/job #33; phương án local thay phần tải thêm lên Chrome.
+Server 2.82.1 vẫn thấp hơn guard ≥2.83 của check_setup; không đổi guard hoặc nâng
+server để ép pass setup. Những khác biệt này không được che thành đã thao tác đủ CVAT.

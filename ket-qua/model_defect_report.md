@@ -5,7 +5,7 @@
 36 frame, 1.060 box ≤50 m trước sửa. Script sinh 516 cờ E2/E3/E6 (một box có thể
 nhiều cờ); sau ba phép thử còn 397 cờ. Đây là số cảnh báo, **không phải số lỗi thật**.
 Ba lệch hình học được đối chiếu: lo1 dịch ngang, lo4 Car co kích thước, lo6 lệch z.
-Không đổ lỗi model cho các biến đổi đồng loạt trước khi Coach công bố.
+Không dùng bộ ground truth riêng của Coach để gán nguyên nhân hay tinh chỉnh tham số.
 Các bản sửa đã được xem camera/Top/Side local; lo1 còn tín hiệu L-Z Cyclist cần diễn giải theo lỗi model, không sửa thêm z.
 
 ## 2. Class × khoảng cách × lô
@@ -93,6 +93,6 @@ khác gợi ý Rework của summary chỉ xét mã lặp trong từng lô.
 ## 6. Chưa kiểm
 
 Chưa kiểm hết toàn bộ 1.061 box cuối, chưa quét độc lập mọi camera để phát hiện E5,
-chưa có Gold/đáp án T7 và chưa có phiên phản biện. Một số mục xa/che khuất còn
+ground truth T7 được Coach giữ kín để chấm; không có kết quả đối chiếu Gold công khai. Phần tự phản biện đã viết, chưa có phiên chất vấn trực tiếp. Một số mục xa/che khuất còn
 độ chắc vừa, đã nêu trong note. Chủ repo cho phép chuyển từ CVAT sang ảnh/LiDAR local;
 không nhận đã hoàn thành 6 task hay 60 lượt QC trong giao diện CVAT.

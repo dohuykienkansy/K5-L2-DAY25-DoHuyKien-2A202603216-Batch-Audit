@@ -26,14 +26,14 @@ kể cả L-NONE vẫn chứa toàn bộ thống kê và kết quả từng lu�
 Kết quả trước sửa: lo1 L-XY (Car/Cyclist điểm tăng 1,447×/1,730× ở vector gần nhau),
 lo4 L-SIZE (135 Car, 0% trong bảng), lo6 L-Z (Car base -1,230 m, gap +0,518 m).
 Sau sửa: lo4/lo6 không còn cờ cả lô; lo1 còn L-Z trên Cyclist (gap +0,3135 m).
-Đây là sàng lọc tự động, chưa xác nhận trên CVAT và chưa có đáp án Coach.
+Đây là sàng lọc tự động, được đối chiếu bằng camera/Top/Side local; ground truth Coach giữ riêng để chấm.
 
 ## 2. Cảnh báo nhầm và cảnh báo chưa phân xử
 
 Ngưỡng starter theo REF_BASE đơn lẻ báo Cyclist lo1/lo4 vì đáy -1,183/-1,139 m,
 trong khi gap cục bộ trước sửa chỉ +0,209/+0,213 m và các lô có bias tương tự.
 Chỉ áp tỷ lệ trong bảng<70% sẽ báo Car của cả lo1/lo2/lo3/lo5/lo6 dù median kích thước
-không cùng co: đây là nguy cơ báo nhầm đã đo được, chưa được camera phân xử.
+không cùng co: đây là nguy cơ báo nhầm đã đo được, không dùng riêng để kết luận lỗi lô; các ca đã xem được ghi ở audit_log.csv/qc.csv.
 Car lo2 có median tâm điểm dx=-0,48 m nhưng dịch grid chỉ cải thiện 1,006×, khác lo1.
 Vì thế không tự sửa lo2 theo centroid: chỉ thấy mặt gần của xe có thể làm tâm điểm lệch.
 Yaw lo3 7/17=41,18% nhưng chưa vượt nền thêm 20 điểm %, không đảo yaw cả class.
@@ -47,7 +47,7 @@ Không xác nhận E1 đảo 180° từ hình học đối xứng, E4 sai class,
 E8 occluded. Xe đi ngược chiều thật cũng làm luật yaw bật nhầm.
 Grid ±0,95 m không tìm được dịch lớn hơn; XY một class duy nhất có thể bị bỏ sót.
 Median che mất nhóm thiểu số lỗi và baseline chỉ đáng tin khi phần lớn lô không cùng hỏng.
-Chưa có ground truth 6 lô nên không tính precision/recall hay công sửa còn lại chuẩn.
+Coach xác nhận ground truth 6 lô là dữ liệu riêng để chấm, không công bố; vì vậy không tính precision/recall hay công sửa chuẩn từ bộ này.
 
 Đã thực hiện kiểm nhanh từ local theo yêu cầu chủ repo: 31 lượt T4, 60 QC,
 có AI hỗ trợ quan sát. `local/review_sheets` có đủ camera/Top/Side cho 90 card;

@@ -44,7 +44,7 @@ def build():
     e6 = Counter(r["lot"] for r in qc if r["code"] == "E6")
     target = OUT / "present.pdf"
     c = canvas.Canvas(str(target), pagesize=(W,H), pageCompression=1)
-    c.setTitle("DAY25 T005 - Hoàn tất T4/QC local, chờ T7")
+    c.setTitle("DAY25 T005 - Hồ sơ nộp, ground truth riêng để chấm")
     c.setAuthor("Đỗ Huy Kiên - 202603216 - K5-L2")
 
     def para(text, x, y, width=W-2*M, size=15, color=INK, bold=False):
@@ -63,7 +63,7 @@ def build():
         para(title, M, H-57, size=28, bold=True)
         para(subtitle, M, H-100, size=13, color=MUTED)
         c.setFont("Body",10); c.setFillColor(MUTED)
-        c.drawString(M,18,"T005 · P1 · K5-L2 · 202603216 | AI hỗ trợ kiểm local xấp xỉ - chờ T7")
+        c.drawString(M,18,"T005 · P1 · K5-L2 · 202603216 | AI hỗ trợ kiểm local xấp xỉ - GT giữ kín")
         c.drawRightString(W-M,18,f"{number} / 5")
 
     def grid(headers, rows, widths, y, size=14):
@@ -94,7 +94,7 @@ def build():
         "lo2":"Không cờ hệ thống ở hai lần chạy",
         "lo3":"Yaw đối hướng 7/17 = 41,18%",
         "lo4":f"Car E3: {round(m(before,'lo4')['rate_E3']*135)}/135 / {round(m(after,'lo4')['rate_E3']*135)}/135",
-        "lo5":"Pedestrian E2: 7/10, chưa phân xử",
+        "lo5":"Pedestrian E2: 7/10; không sửa toàn lô",
         "lo6":f"Car gap: {m(before,'lo6')['median_ground_gap']:.3f} / {m(after,'lo6')['median_ground_gap']:.3f} m"}
     fixes={"lo1":"dx=-0,40; dy=+0,35 m", "lo4":"Car ×1/0,85; giữ đáy", "lo6":"Toàn lô dz=-0,50 m"}
     for lot in before:
@@ -129,10 +129,10 @@ def build():
     y=grid(["Lô","Quyết định","Nhận định gốc","Bằng chứng QC"],rows,[80,150,190,452],405,size=14)
     y=para("Điều tôi bỏ sót: box cây vẫn có 512 điểm; nhiều điểm không chứng minh đúng class hay có vật thật.",M,y-16,size=15,bold=True)
     y=para("Nháp Hold chuyển Release sau kiểm local, trước khóa. E6 ở 5 lô: 45,5–62,5%, cùng kiểu cây/cột/rào; ghi lỗi model thay vì suy L-OTHER riêng.",M,y-8,size=14)
-    para("Chưa có đáp án T7/phiên phản biện. Không nhận đã hết lỗi lẻ hoặc đã có đối soát Gold.",M,y-8,size=14,color=AMBER)
+    para("Coach: ground truth riêng để chấm, không công bố. Giữ quyết định theo bằng chứng local; tự phản biện bằng số liệu, chưa có đối soát Gold.",M,y-8,size=14,color=AMBER)
     c.showPage()
 
-    header(5,"Tin model khi có đối chứng và kiểm trực quan","T1 đối chiếu nhãn Day24; T4/QC local có AI hỗ trợ, kiểm nhanh xấp xỉ, chưa có Gold.")
+    header(5,"Tin model khi có đối chứng và kiểm trực quan","T1 đã rà 10 box đầu + Bus bằng ảnh/Side local; T4/QC có AI hỗ trợ, GT Coach giữ kín.")
     for x,value,label in [(M,"81,25%","Công tiết kiệm T1: 4,5 / 24"),
                            (355,"516 / 397","Cờ trước / sau 3 phép thử"),
                            (665,"60 / 60","QC đã chấm / đã rút")]:

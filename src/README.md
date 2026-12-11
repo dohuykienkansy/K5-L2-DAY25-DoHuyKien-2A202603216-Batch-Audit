@@ -64,5 +64,19 @@ Chỉ dùng văn bản/bảng số liệu, không ảnh VF/CVAT/BEV. Cần thêm
 .venv/Scripts/python.exe src/make_presentation.py
 ```
 
-Slide dùng số T4/QC thực đã xem và ghi rõ chưa có đáp án T7 hoặc phiên phản biện.
-Theo yêu cầu chỉ commit, không tự tạo tag `lock-d25`/`submit-d25` hoặc push.
+Slide dùng số T1/T4/QC thực đã rà và phản hồi Coach: ground truth là dữ liệu riêng
+để chấm, không công bố. Tự phản biện bằng văn bản nằm trong report/team/.
+
+## Bàn giao Git
+
+Theo yêu cầu hoàn thiện hồ sơ nộp, chuẩn bị hai tag local lock-d25/submit-d25;
+chỉ các slide/báo cáo được thay sau lock theo SUBMISSION.md. Agent không push.
+Sau khi kiểm lại tag và nhánh main, chủ repo có thể push nguyên bộ:
+
+```powershell
+git push --atomic origin HEAD:refs/heads/main refs/tags/lock-d25 refs/tags/submit-d25
+```
+
+Không dùng --force. Bản commit/tag mang thời điểm hoàn thiện thực tế, không chứng
+minh đã push đúng hạn trên lớp. Chủ repo tự nộp URL fork qua LMS.
+

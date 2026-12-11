@@ -41,7 +41,13 @@ Không có mẫu thiếu vật lý nên không ghi qc_shortfall. File cuối và
 ## Phạm vi còn hạn chế
 
 Một số box xa/che khuất chỉ có nhận định xấp xỉ; ghi cụ thể trong từng note.
-Đây là kết quả AI hỗ trợ quan sát, chưa có lượt người học đối soát độc lập hoặc đáp án Coach.
-Chưa có T7/phiên phản biện; chưa tạo verdict_revised.json. Các Hold trong commit trước
-là bản nháp chưa khóa, nay được cập nhật trước lock, không phải đổi phán quyết sau phản biện.
-Chỉ commit theo yêu cầu, không push hoặc tự tạo tag khóa/nộp.
+Đây là kết quả AI hỗ trợ quan sát; người học chưa đối soát độc lập toàn bộ.
+**T7 đã nhận phản hồi của Coach qua học viên: ground truth là dữ liệu riêng phục vụ
+chấm điểm, không công bố.** Vì vậy không chờ đáp án công khai và không ghi mã L-* hay
+tham số sửa của Coach. Các quyết định giữ nguyên theo bằng chứng local, chưa được
+xác nhận đúng/sai bằng bộ chấm kín. Không tạo verdict_revised.json vì không đổi phán quyết
+sau một mốc khóa; các Hold của commit nháp đã đổi trước khóa.
+
+T8 được hoàn thiện bằng tự phản biện có số liệu trong hai báo cáo và PDF; không nhận
+đã có phiên chất vấn trực tiếp với Coach. Hai tag local lock-d25/submit-d25 sẽ ghi nhận
+mốc hồ sơ theo quy trình. Không backdate, không tự push; chủ repo tự chạy lệnh bàn giao.

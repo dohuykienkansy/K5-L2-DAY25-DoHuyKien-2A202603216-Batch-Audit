@@ -37,20 +37,25 @@ Tests dùng dữ liệu giả, không thay thế Gold.
   90 card tại local/review_sheets. Ảnh gốc không đổi. Các ảnh này bị Git bỏ qua.
 - PDF đã render và kiểm bằng mắt đủ 5 trang, văn bản trong khổ trang,
   không ảnh VF/CVAT/BEV. 5 phiếu lỗi dẫn đúng frame/box và dòng nhật ký.
-- T1 từ snapshot Day24 vẫn tái lập 3 mức công 1,5 / 4,5 / 3,0; không gọi bản
-  tái dựng 10 box là export từ lượt thao tác T1 mới.
+- T1 đã rà thêm 14 bản xem local trên frame Day24 s02f10, chấp nhận 9 giữ/1 sửa
+  chính trong 10 box đầu và thêm Bus; 3 mức công vẫn 1,5 / 4,5 / 3,0. Không gọi
+  bản local là export CVAT; nhãn v1 Day24 khác bộ chấm riêng của Coach.
 
 ## Checkpoint và phần còn lại
 
-**plan/script/audit/lock: đạt** sau khi kiểm cấu trúc và QC trên đúng bộ file
-đã stage; không còn thiếu lượt QC. submit vẫn cần tag lock-d25 theo
-quy trình lớp. Theo chỉ dẫn **chỉ commit**, không tự tạo tag, không push,
-không nộp LMS và không backdate thời gian.
+plan/script/audit/lock được soát lại trên đúng vùng stage trước khi tạo tag lock-d25.
+Sau khóa, chỉ PDF và report/team được cập nhật, rồi kiểm submit ở vùng stage và
+trên commit cuối. Kết quả submit/mã mốc được ghi trong báo cáo nhóm, không sửa
+các tệp đã khóa. Hai tag được chuẩn bị local theo yêu cầu hoàn thiện bộ nộp;
+agent không push, không nộp LMS và không backdate thời gian.
 
 CVAT đã tạo task lo1 #33/job #33. Chủ repo yêu cầu dùng ảnh/LiDAR trên máy nên
 không tạo nốt các task bằng Chrome. Server vẫn 2.82.1, dưới guard ≥2.83 của
 check_setup; không sửa guard hoặc nâng server chỉ để báo setup pass.
 check_setup.py --data data đọc được dữ liệu và không phụ thuộc CVAT.
 
-Chưa có đáp án Coach T7/phiên phản biện hoặc công sửa chuẩn theo Gold 6 lô.
-Không tạo verdict_revised.json giả; xem [trạng thái bàn giao](remaining_work.md).
+T7 đã có phản hồi Coach: ground truth là dữ liệu riêng để chấm, không công bố.
+Không có công sửa chuẩn theo Gold 6 lô để báo; đây là giới hạn của cách chấm kín,
+không phải yêu cầu học viên phải chờ nhận đáp án. T8 có tự phản biện bằng văn bản;
+không nhận là biên bản chất vấn trực tiếp và không đổi quyết định sau khóa.
+Không tạo verdict_revised.json giả; xem [bước bàn giao](remaining_work.md).
