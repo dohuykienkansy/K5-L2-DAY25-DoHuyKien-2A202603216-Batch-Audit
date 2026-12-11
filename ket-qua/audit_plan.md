@@ -57,3 +57,4 @@
 ## 5. Thay đổi sau khóa (ghi giờ và lý do)
 
 -
+- thay đổi 15:34: triển khai grid hỗ trợ điểm hai class cho L-XY và đối chiếu median peer cho L-Z/L-SIZE vì centroid LiDAR và ngưỡng tuyệt đối gây báo nhầm; giữ nguyên ngân sách 40, chưa có opened=Y. Đây là bổ sung hiện tại, không giả nhận đã push đúng hạn. Các ngưỡng thực chạy được ghi đầy đủ trong script_note.md.
